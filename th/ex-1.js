@@ -7,7 +7,21 @@
 
 function heaviestBagPair(bagWeights) {
   // Start Coding Here
+  if (bagWeights.length < 2) return null;
+
+  let maxSum = -Infinity;
+  let result = null;
+
+  for (let i = 0; i < bagWeights.length - 1; i++) {
+    let sum = bagWeights[i] + bagWeights[i + 1];
+    if (sum > maxSum) {
+      maxSum = sum;
+      result = [bagWeights[i], bagWeights[i + 1]];
+    }
+  }
+  return result;
 }
+
 
 console.log(heaviestBagPair([5, 8, 12, 15, 7]));
 // Output: [12, 15] เพราะเป็นคู่กระเป๋าที่หนักที่สุด (27 กก.)
